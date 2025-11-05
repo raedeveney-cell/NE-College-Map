@@ -1,0 +1,51 @@
+import time
+from selenium import webdriver
+from PIL import Image
+from reportlab.lib.pagesizes import letter
+from reportlab.pdfgen import canvas
+import chromedriver_autoinstaller
+
+# Automatically install matching ChromeDriver
+chromedriver_autoinstaller.install()
+
+# 1️⃣ Load and screenshot your folium map
+html_path = "college_map_with_links.html"
+output_png = "college_map_screenshot.png"
+output_pdf = "college_map_summary.pdf"
+
+# Set up Selenium headless browser
+options = webdriver.ChromeOptions()
+options.add_argument("--headless")
+options.add_argument("--window-size=1920,1080")
+
+driver = webdriver.Chrome(options=options)
+driver.get("file://" + html_path)
+time.sleep(3)  # wait for map to render fully
+driver.save_screenshot(output_png)
+driver.quit()
+
+# 2️⃣ Convert screenshot into PDF with clickable links below
+c = canvas.Canvas(output_pdf, pagesize=letter)
+width, height = letter
+
+# Insert image
+img = Image.open(output_png)
+aspect = img.width / img.height
+img_width = width - 80
+img_height = img_width / aspect
+c.drawInlineImage(output_png, 40, height - img_height - 100, img_width, img_height)
+
+# Insert title and instructions
+c.setFont("Helvetica-Bold", 16)
+c.drawString(40, height - 40, "College Map Snapshot")
+
+c.setFont("Helvetica", 10)
+c.drawString(40, 80, "For full interactivity, open the HTML file: college_map_with_links.html")
+
+# Add sample clickable link area (you can add more)
+c.linkURL("file://" + html_path, (40, 65, 350, 75))
+
+c.save()
+
+print("✅ PDF saved as:", output_pdf)
+print("✅ Screenshot saved as:", output_png)
