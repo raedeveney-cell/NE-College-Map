@@ -1,51 +1,977 @@
-import time
-from selenium import webdriver
-from PIL import Image
-from reportlab.lib.pagesizes import letter
-from reportlab.pdfgen import canvas
-import chromedriver_autoinstaller
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_485e19deee14cfd3c6a6769d8b705c36 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
 
-# Automatically install matching ChromeDriver
-chromedriver_autoinstaller.install()
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
 
-# 1️⃣ Load and screenshot your folium map
-html_path = "college_map_with_links.html"
-output_png = "college_map_screenshot.png"
-output_pdf = "college_map_summary.pdf"
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
 
-# Set up Selenium headless browser
-options = webdriver.ChromeOptions()
-options.add_argument("--headless")
-options.add_argument("--window-size=1920,1080")
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
 
-driver = webdriver.Chrome(options=options)
-driver.get("file://" + html_path)
-time.sleep(3)  # wait for map to render fully
-driver.save_screenshot(output_png)
-driver.quit()
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_485e19deee14cfd3c6a6769d8b705c36" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_485e19deee14cfd3c6a6769d8b705c36 = L.map(
+                "map_485e19deee14cfd3c6a6769d8b705c36",
+                {
+                    center: [42.5, -72.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
 
-# 2️⃣ Convert screenshot into PDF with clickable links below
-c = canvas.Canvas(output_pdf, pagesize=letter)
-width, height = letter
+                }
+            );
 
-# Insert image
-img = Image.open(output_png)
-aspect = img.width / img.height
-img_width = width - 80
-img_height = img_width / aspect
-c.drawInlineImage(output_png, 40, height - img_height - 100, img_width, img_height)
+            
 
-# Insert title and instructions
-c.setFont("Helvetica-Bold", 16)
-c.drawString(40, height - 40, "College Map Snapshot")
+        
+    
+            var tile_layer_8e106ee442ca3c9cfc471dd9999c9b97 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
 
-c.setFont("Helvetica", 10)
-c.drawString(40, 80, "For full interactivity, open the HTML file: college_map_with_links.html")
+            );
+        
+    
+            tile_layer_8e106ee442ca3c9cfc471dd9999c9b97.addTo(map_485e19deee14cfd3c6a6769d8b705c36);
+        
+    
+            var marker_cluster_76ccd33b9358f0beddbd92d5892f4354 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_8f00ff7ae60d4a42de41aef9f131ff26 = L.marker(
+                [42.4075, -71.119],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_16f999b900e644fe97791116c72b24d3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_19337be2df98759ef176f1d3358400d1 = L.popup({
+  "maxWidth": 300,
+});
 
-# Add sample clickable link area (you can add more)
-c.linkURL("file://" + html_path, (40, 65, 350, 75))
+        
+            
+                var html_f36ba73b3db93cdd004a08927f35a948 = $(`<div id="html_f36ba73b3db93cdd004a08927f35a948" style="width: 100.0%; height: 100.0%;">     <h4>Tufts University</h4>     <b>Region:</b> Boston Area<br><br>     <a href='https://www.tufts.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://as.tufts.edu/sociology/' target='_blank'>📚 Program Page</a><br>     <a href='https://students.tufts.edu/' target='_blank'>🎓 Student Life</a><br>     <a href='https://admissions.tufts.edu/' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_19337be2df98759ef176f1d3358400d1.setContent(html_f36ba73b3db93cdd004a08927f35a948);
+            
+        
 
-c.save()
+        marker_8f00ff7ae60d4a42de41aef9f131ff26.bindPopup(popup_19337be2df98759ef176f1d3358400d1)
+        ;
 
-print("✅ PDF saved as:", output_pdf)
-print("✅ Screenshot saved as:", output_png)
+        
+    
+    
+            marker_8f00ff7ae60d4a42de41aef9f131ff26.bindTooltip(
+                `<div>
+                     Tufts University
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8f00ff7ae60d4a42de41aef9f131ff26.setIcon(icon_16f999b900e644fe97791116c72b24d3);
+            
+    
+            var marker_0c0fbe973f69934a93a2370221668b0e = L.marker(
+                [42.3398, -71.0892],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_89b82f7382a8afd1f94d36e42d04ce17 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1b77558ea6e1966a375fe98eeb5f013b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d47488173a82646c58317a22c3f3da47 = $(`<div id="html_d47488173a82646c58317a22c3f3da47" style="width: 100.0%; height: 100.0%;">     <h4>Northeastern University</h4>     <b>Region:</b> Boston Area<br><br>     <a href='https://www.northeastern.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://damore-mckim.northeastern.edu/programs/marketing-undergraduate-concentration/' target='_blank'>📚 Program Page</a><br>     <a href='https://studentlife.northeastern.edu/' target='_blank'>🎓 Student Life</a><br>     <a href='https://undergraduate.northeastern.edu/admissions/' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_1b77558ea6e1966a375fe98eeb5f013b.setContent(html_d47488173a82646c58317a22c3f3da47);
+            
+        
+
+        marker_0c0fbe973f69934a93a2370221668b0e.bindPopup(popup_1b77558ea6e1966a375fe98eeb5f013b)
+        ;
+
+        
+    
+    
+            marker_0c0fbe973f69934a93a2370221668b0e.bindTooltip(
+                `<div>
+                     Northeastern University
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0c0fbe973f69934a93a2370221668b0e.setIcon(icon_89b82f7382a8afd1f94d36e42d04ce17);
+            
+    
+            var marker_9b980b0596949606d4ab3c094c15e839 = L.marker(
+                [42.3505, -71.1054],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_92f38b4a5581a8849b0b41decfad33b5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_083252a22999fec6101c73d8185bc1ce = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d585bce47f5973828bf67eb418e1ed62 = $(`<div id="html_d585bce47f5973828bf67eb418e1ed62" style="width: 100.0%; height: 100.0%;">     <h4>Boston University</h4>     <b>Region:</b> Boston Area<br><br>     <a href='https://www.bu.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.bu.edu/academics/questrom/courses/marketing/' target='_blank'>📚 Program Page</a><br>     <a href='https://www.bu.edu/admissions/why-bu/student-life/' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.bu.edu/admissions/' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_083252a22999fec6101c73d8185bc1ce.setContent(html_d585bce47f5973828bf67eb418e1ed62);
+            
+        
+
+        marker_9b980b0596949606d4ab3c094c15e839.bindPopup(popup_083252a22999fec6101c73d8185bc1ce)
+        ;
+
+        
+    
+    
+            marker_9b980b0596949606d4ab3c094c15e839.bindTooltip(
+                `<div>
+                     Boston University
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9b980b0596949606d4ab3c094c15e839.setIcon(icon_92f38b4a5581a8849b0b41decfad33b5);
+            
+    
+            var marker_af3e3447d5bf3a771104ff6916e405a2 = L.marker(
+                [42.352, -71.0656],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_e6e392dd1367cecbda758292d61b63d0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7d0c511f4d0c3a40f7bc186974bb9035 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_44cfe3685bfa7e05f033b70552341d0b = $(`<div id="html_44cfe3685bfa7e05f033b70552341d0b" style="width: 100.0%; height: 100.0%;">     <h4>Emerson College</h4>     <b>Region:</b> Boston Area<br><br>     <a href='https://www.emerson.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://emerson.edu/programs/marketing-communication-bs' target='_blank'>📚 Program Page</a><br>     <a href='https://emerson.edu/emerson-life/campus' target='_blank'>🎓 Student Life</a><br>     <a href='https://emerson.edu/admission' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_7d0c511f4d0c3a40f7bc186974bb9035.setContent(html_44cfe3685bfa7e05f033b70552341d0b);
+            
+        
+
+        marker_af3e3447d5bf3a771104ff6916e405a2.bindPopup(popup_7d0c511f4d0c3a40f7bc186974bb9035)
+        ;
+
+        
+    
+    
+            marker_af3e3447d5bf3a771104ff6916e405a2.bindTooltip(
+                `<div>
+                     Emerson College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_af3e3447d5bf3a771104ff6916e405a2.setIcon(icon_e6e392dd1367cecbda758292d61b63d0);
+            
+    
+            var marker_75db3d8a4cfd31cca3af17877d99d093 = L.marker(
+                [42.365, -71.2607],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_a36f0f78738036d67a51802b5b38fabf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f8b18b32924b35fde86f9862cac89b9c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3c7572e768d172405ca505acc0cd8402 = $(`<div id="html_3c7572e768d172405ca505acc0cd8402" style="width: 100.0%; height: 100.0%;">     <h4>Brandeis University</h4>     <b>Region:</b> Boston Area<br><br>     <a href='https://www.brandeis.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.brandeis.edu/business/' target='_blank'>📚 Program Page</a><br>     <a href='https://www.brandeis.edu/student-life/' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.brandeis.edu/admissions/' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_f8b18b32924b35fde86f9862cac89b9c.setContent(html_3c7572e768d172405ca505acc0cd8402);
+            
+        
+
+        marker_75db3d8a4cfd31cca3af17877d99d093.bindPopup(popup_f8b18b32924b35fde86f9862cac89b9c)
+        ;
+
+        
+    
+    
+            marker_75db3d8a4cfd31cca3af17877d99d093.bindTooltip(
+                `<div>
+                     Brandeis University
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_75db3d8a4cfd31cca3af17877d99d093.setIcon(icon_a36f0f78738036d67a51802b5b38fabf);
+            
+    
+            var marker_6642f40920d3de2d759b963d285f41ff = L.marker(
+                [42.2987, -71.2654],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_5b9711fd89fcea3dd05df69583b4241b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_86e9b751beae87ff7b384d51318f8c73 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a76131236b3d1dfa7ff710d7f39688eb = $(`<div id="html_a76131236b3d1dfa7ff710d7f39688eb" style="width: 100.0%; height: 100.0%;">     <h4>Babson College</h4>     <b>Region:</b> Boston Area<br><br>     <a href='https://www.babson.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.babson.edu/undergraduate/academics/concentrations/marketing/' target='_blank'>📚 Program Page</a><br>     <a href='https://www.babson.edu/student-life/' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.babson.edu/admission/undergraduate-school/' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_86e9b751beae87ff7b384d51318f8c73.setContent(html_a76131236b3d1dfa7ff710d7f39688eb);
+            
+        
+
+        marker_6642f40920d3de2d759b963d285f41ff.bindPopup(popup_86e9b751beae87ff7b384d51318f8c73)
+        ;
+
+        
+    
+    
+            marker_6642f40920d3de2d759b963d285f41ff.bindTooltip(
+                `<div>
+                     Babson College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6642f40920d3de2d759b963d285f41ff.setIcon(icon_5b9711fd89fcea3dd05df69583b4241b);
+            
+    
+            var marker_99e44ae957df1fd2ee0a4e6fdd6b9fe5 = L.marker(
+                [42.3355, -71.1685],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_ae6d753c634a76eaff096d8759d0ad27 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_864ffd159922ce631527190efffe4b30 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_df1081bfccfa78a87e5e18fc5bd57f05 = $(`<div id="html_df1081bfccfa78a87e5e18fc5bd57f05" style="width: 100.0%; height: 100.0%;">     <h4>Boston College</h4>     <b>Region:</b> Boston Area<br><br>     <a href='https://www.bc.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.bc.edu/bc-web/schools/carroll-school/academic-departments/marketing.html' target='_blank'>📚 Program Page</a><br>     <a href='https://www.bc.edu/bc-web/campus-life.html' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.bc.edu/bc-web/admission.html' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_864ffd159922ce631527190efffe4b30.setContent(html_df1081bfccfa78a87e5e18fc5bd57f05);
+            
+        
+
+        marker_99e44ae957df1fd2ee0a4e6fdd6b9fe5.bindPopup(popup_864ffd159922ce631527190efffe4b30)
+        ;
+
+        
+    
+    
+            marker_99e44ae957df1fd2ee0a4e6fdd6b9fe5.bindTooltip(
+                `<div>
+                     Boston College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_99e44ae957df1fd2ee0a4e6fdd6b9fe5.setIcon(icon_ae6d753c634a76eaff096d8759d0ad27);
+            
+    
+            var marker_331c8279124d404bd6f312084e108843 = L.marker(
+                [41.686, -73.894],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_e71e5d9eeb4b8ee646da32803adcfa06 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f4868652646e48536222d9bc11bb6008 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8652209a7d6ad1c7b9a950ac0b0930c5 = $(`<div id="html_8652209a7d6ad1c7b9a950ac0b0930c5" style="width: 100.0%; height: 100.0%;">     <h4>Vassar College</h4>     <b>Region:</b> NY/Upstate<br><br>     <a href='https://www.vassar.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.vassar.edu/sociology' target='_blank'>📚 Program Page</a><br>     <a href='https://www.vassar.edu/campuslife' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.vassar.edu/admissions' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_f4868652646e48536222d9bc11bb6008.setContent(html_8652209a7d6ad1c7b9a950ac0b0930c5);
+            
+        
+
+        marker_331c8279124d404bd6f312084e108843.bindPopup(popup_f4868652646e48536222d9bc11bb6008)
+        ;
+
+        
+    
+    
+            marker_331c8279124d404bd6f312084e108843.bindTooltip(
+                `<div>
+                     Vassar College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_331c8279124d404bd6f312084e108843.setIcon(icon_e71e5d9eeb4b8ee646da32803adcfa06);
+            
+    
+            var marker_3cd121c3a289c85125071edfce5752f3 = L.marker(
+                [43.098, -73.785],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_0e6e011b618274cbc84a5d9f42d2b28a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fa03b39da1aac7df8bf4fee03884671d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e769a42f4d8eaf30b7b86fe7a1571748 = $(`<div id="html_e769a42f4d8eaf30b7b86fe7a1571748" style="width: 100.0%; height: 100.0%;">     <h4>Skidmore College</h4>     <b>Region:</b> NY/Upstate<br><br>     <a href='https://www.skidmore.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.skidmore.edu/sociology/' target='_blank'>📚 Program Page</a><br>     <a href='https://www.skidmore.edu/campuslife/' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.skidmore.edu/admissions/' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_fa03b39da1aac7df8bf4fee03884671d.setContent(html_e769a42f4d8eaf30b7b86fe7a1571748);
+            
+        
+
+        marker_3cd121c3a289c85125071edfce5752f3.bindPopup(popup_fa03b39da1aac7df8bf4fee03884671d)
+        ;
+
+        
+    
+    
+            marker_3cd121c3a289c85125071edfce5752f3.bindTooltip(
+                `<div>
+                     Skidmore College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3cd121c3a289c85125071edfce5752f3.setIcon(icon_0e6e011b618274cbc84a5d9f42d2b28a);
+            
+    
+            var marker_917ff83e3aba9e2b86040c330d6e7428 = L.marker(
+                [42.4228, -76.4948],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_c09646b71a1497c3c8f2eab651298012 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_abb8148551107b345a601bdc81da1544 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dde5373ad9f8af021386a6baa0824d6d = $(`<div id="html_dde5373ad9f8af021386a6baa0824d6d" style="width: 100.0%; height: 100.0%;">     <h4>Ithaca College</h4>     <b>Region:</b> NY/Upstate<br><br>     <a href='https://www.ithaca.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.ithaca.edu/academics/school-business/marketing' target='_blank'>📚 Program Page</a><br>     <a href='https://www.ithaca.edu/life-at-ic' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.ithaca.edu/admission' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_abb8148551107b345a601bdc81da1544.setContent(html_dde5373ad9f8af021386a6baa0824d6d);
+            
+        
+
+        marker_917ff83e3aba9e2b86040c330d6e7428.bindPopup(popup_abb8148551107b345a601bdc81da1544)
+        ;
+
+        
+    
+    
+            marker_917ff83e3aba9e2b86040c330d6e7428.bindTooltip(
+                `<div>
+                     Ithaca College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_917ff83e3aba9e2b86040c330d6e7428.setIcon(icon_c09646b71a1497c3c8f2eab651298012);
+            
+    
+            var marker_08b83e728c7af16711c3343b29a45ecb = L.marker(
+                [43.0506, -75.4066],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_b57e7ff3ab49d57f9aadc00d32455a76 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6783e8c94172ea5591036471b78d7435 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_706563961532ad4e5314ae904344f495 = $(`<div id="html_706563961532ad4e5314ae904344f495" style="width: 100.0%; height: 100.0%;">     <h4>Hamilton College</h4>     <b>Region:</b> NY/Upstate<br><br>     <a href='https://www.hamilton.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.hamilton.edu/academics/departments/sociology' target='_blank'>📚 Program Page</a><br>     <a href='https://www.hamilton.edu/campuslife' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.hamilton.edu/admission' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_6783e8c94172ea5591036471b78d7435.setContent(html_706563961532ad4e5314ae904344f495);
+            
+        
+
+        marker_08b83e728c7af16711c3343b29a45ecb.bindPopup(popup_6783e8c94172ea5591036471b78d7435)
+        ;
+
+        
+    
+    
+            marker_08b83e728c7af16711c3343b29a45ecb.bindTooltip(
+                `<div>
+                     Hamilton College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_08b83e728c7af16711c3343b29a45ecb.setIcon(icon_b57e7ff3ab49d57f9aadc00d32455a76);
+            
+    
+            var marker_25f3ab8ea34b5153915236c0090fc672 = L.marker(
+                [41.9662, -71.1845],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_0df7ca9a39178e3031f09aa855c310db = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6b0365735b760594799f4607ce8f4110 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_498c7976e3581fe65ccc42245d8d7b28 = $(`<div id="html_498c7976e3581fe65ccc42245d8d7b28" style="width: 100.0%; height: 100.0%;">     <h4>Wheaton College (MA)</h4>     <b>Region:</b> MA/CT/Western NE<br><br>     <a href='https://wheatoncollege.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://wheatoncollege.edu/academics/programs/sociology/' target='_blank'>📚 Program Page</a><br>     <a href='https://wheatoncollege.edu/campus-life/' target='_blank'>🎓 Student Life</a><br>     <a href='https://wheatoncollege.edu/admission/' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_6b0365735b760594799f4607ce8f4110.setContent(html_498c7976e3581fe65ccc42245d8d7b28);
+            
+        
+
+        marker_25f3ab8ea34b5153915236c0090fc672.bindPopup(popup_6b0365735b760594799f4607ce8f4110)
+        ;
+
+        
+    
+    
+            marker_25f3ab8ea34b5153915236c0090fc672.bindTooltip(
+                `<div>
+                     Wheaton College (MA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_25f3ab8ea34b5153915236c0090fc672.setIcon(icon_0df7ca9a39178e3031f09aa855c310db);
+            
+    
+            var marker_cb945b071226103630011c83be9ea8b8 = L.marker(
+                [42.2936, -71.3067],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_130916327bda7ae67a73ac55649dcf62 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b7929cebff313e857bbcfb03e5e6f39d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_433de72840efe60d200d1db46e724150 = $(`<div id="html_433de72840efe60d200d1db46e724150" style="width: 100.0%; height: 100.0%;">     <h4>Wellesley College</h4>     <b>Region:</b> Boston Area<br><br>     <a href='https://www.wellesley.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.wellesley.edu/sociology' target='_blank'>📚 Program Page</a><br>     <a href='https://www.wellesley.edu/life-at-wellesley' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.wellesley.edu/admission' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_b7929cebff313e857bbcfb03e5e6f39d.setContent(html_433de72840efe60d200d1db46e724150);
+            
+        
+
+        marker_cb945b071226103630011c83be9ea8b8.bindPopup(popup_b7929cebff313e857bbcfb03e5e6f39d)
+        ;
+
+        
+    
+    
+            marker_cb945b071226103630011c83be9ea8b8.bindTooltip(
+                `<div>
+                     Wellesley College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cb945b071226103630011c83be9ea8b8.setIcon(icon_130916327bda7ae67a73ac55649dcf62);
+            
+    
+            var marker_18f7e2e9095c755d2b01809bdd89e3e8 = L.marker(
+                [42.7128, -73.203],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_b3d045105df017b36f5dcad1a574a7b1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_588a88d96d2cd7b04bbd32174e944a9a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5412925249a153f97e42433e9518d9ce = $(`<div id="html_5412925249a153f97e42433e9518d9ce" style="width: 100.0%; height: 100.0%;">     <h4>Williams College</h4>     <b>Region:</b> MA/CT/Western NE<br><br>     <a href='https://www.williams.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://anso.williams.edu/' target='_blank'>📚 Program Page</a><br>     <a href='https://www.williams.edu/student-life/' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.williams.edu/admission-aid/' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_588a88d96d2cd7b04bbd32174e944a9a.setContent(html_5412925249a153f97e42433e9518d9ce);
+            
+        
+
+        marker_18f7e2e9095c755d2b01809bdd89e3e8.bindPopup(popup_588a88d96d2cd7b04bbd32174e944a9a)
+        ;
+
+        
+    
+    
+            marker_18f7e2e9095c755d2b01809bdd89e3e8.bindTooltip(
+                `<div>
+                     Williams College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_18f7e2e9095c755d2b01809bdd89e3e8.setIcon(icon_b3d045105df017b36f5dcad1a574a7b1);
+            
+    
+            var marker_e0e423848a59a8d9915118a4f6da5b21 = L.marker(
+                [42.3732, -72.5199],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_3b22318ff87322a2dc546ddf7b0d4fa8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_35c40fee908ce91908febef770493235 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6fbc5f9e0b9c10cf16d0fc32a60a65bb = $(`<div id="html_6fbc5f9e0b9c10cf16d0fc32a60a65bb" style="width: 100.0%; height: 100.0%;">     <h4>Amherst College</h4>     <b>Region:</b> MA/CT/Western NE<br><br>     <a href='https://www.amherst.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.amherst.edu/academiclife/departments/anthropology_sociology' target='_blank'>📚 Program Page</a><br>     <a href='https://www.amherst.edu/campuslife' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.amherst.edu/admission' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_35c40fee908ce91908febef770493235.setContent(html_6fbc5f9e0b9c10cf16d0fc32a60a65bb);
+            
+        
+
+        marker_e0e423848a59a8d9915118a4f6da5b21.bindPopup(popup_35c40fee908ce91908febef770493235)
+        ;
+
+        
+    
+    
+            marker_e0e423848a59a8d9915118a4f6da5b21.bindTooltip(
+                `<div>
+                     Amherst College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e0e423848a59a8d9915118a4f6da5b21.setIcon(icon_3b22318ff87322a2dc546ddf7b0d4fa8);
+            
+    
+            var marker_609a363604640048a80de239402f6518 = L.marker(
+                [42.2383, -71.8089],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_979e5452c3f361b773d86a47b97b0946 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_99a0b5bd02818aa7e9c96ea506d98036 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_169c3f01efcec7dc2ae03ff25ae7ce86 = $(`<div id="html_169c3f01efcec7dc2ae03ff25ae7ce86" style="width: 100.0%; height: 100.0%;">     <h4>College of the Holy Cross</h4>     <b>Region:</b> MA/CT/Western NE<br><br>     <a href='https://www.holycross.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.holycross.edu/academics/program/sociology' target='_blank'>📚 Program Page</a><br>     <a href='https://www.holycross.edu/campus-life' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.holycross.edu/apply' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_99a0b5bd02818aa7e9c96ea506d98036.setContent(html_169c3f01efcec7dc2ae03ff25ae7ce86);
+            
+        
+
+        marker_609a363604640048a80de239402f6518.bindPopup(popup_99a0b5bd02818aa7e9c96ea506d98036)
+        ;
+
+        
+    
+    
+            marker_609a363604640048a80de239402f6518.bindTooltip(
+                `<div>
+                     College of the Holy Cross
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_609a363604640048a80de239402f6518.setIcon(icon_979e5452c3f361b773d86a47b97b0946);
+            
+    
+            var marker_afbafd9b350ec62d69d273b5a806e8c5 = L.marker(
+                [41.7458, -72.6927],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_5982bb1cebdc711fa21eae574ba40885 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ad102140bffb5ee8aeee63ab5e805d9b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6039068166020853d5ce5d0716888822 = $(`<div id="html_6039068166020853d5ce5d0716888822" style="width: 100.0%; height: 100.0%;">     <h4>Trinity College (CT)</h4>     <b>Region:</b> MA/CT/Western NE<br><br>     <a href='https://www.trincoll.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.trincoll.edu/sociology/' target='_blank'>📚 Program Page</a><br>     <a href='https://www.trincoll.edu/studentlife/' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.trincoll.edu/admissions/' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_ad102140bffb5ee8aeee63ab5e805d9b.setContent(html_6039068166020853d5ce5d0716888822);
+            
+        
+
+        marker_afbafd9b350ec62d69d273b5a806e8c5.bindPopup(popup_ad102140bffb5ee8aeee63ab5e805d9b)
+        ;
+
+        
+    
+    
+            marker_afbafd9b350ec62d69d273b5a806e8c5.bindTooltip(
+                `<div>
+                     Trinity College (CT)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_afbafd9b350ec62d69d273b5a806e8c5.setIcon(icon_5982bb1cebdc711fa21eae574ba40885);
+            
+    
+            var marker_96090372a101eba390b79c4313cfd97a = L.marker(
+                [41.3782, -72.1031],
+                {
+}
+            ).addTo(marker_cluster_76ccd33b9358f0beddbd92d5892f4354);
+        
+    
+            var icon_9a3687ce517699f5bfa9afad9b121db5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a9aaf708e9d52374a64ad7986785bee2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_57789be437af3a43b2d74d4f0c69ba68 = $(`<div id="html_57789be437af3a43b2d74d4f0c69ba68" style="width: 100.0%; height: 100.0%;">     <h4>Connecticut College</h4>     <b>Region:</b> MA/CT/Western NE<br><br>     <a href='https://www.conncoll.edu' target='_blank'>🌐 Official Website</a><br>     <a href='https://www.conncoll.edu/academics/majors-departments-programs/departments/sociology/' target='_blank'>📚 Program Page</a><br>     <a href='https://www.conncoll.edu/admission/faq/student-life/' target='_blank'>🎓 Student Life</a><br>     <a href='https://www.conncoll.edu/admission/' target='_blank'>📝 Admissions</a>     </div>`)[0];
+                popup_a9aaf708e9d52374a64ad7986785bee2.setContent(html_57789be437af3a43b2d74d4f0c69ba68);
+            
+        
+
+        marker_96090372a101eba390b79c4313cfd97a.bindPopup(popup_a9aaf708e9d52374a64ad7986785bee2)
+        ;
+
+        
+    
+    
+            marker_96090372a101eba390b79c4313cfd97a.bindTooltip(
+                `<div>
+                     Connecticut College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_96090372a101eba390b79c4313cfd97a.setIcon(icon_9a3687ce517699f5bfa9afad9b121db5);
+            
+    
+            marker_cluster_76ccd33b9358f0beddbd92d5892f4354.addTo(map_485e19deee14cfd3c6a6769d8b705c36);
+        
+</script>
+</html>
